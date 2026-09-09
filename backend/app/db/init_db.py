@@ -33,6 +33,8 @@ from app.models.sensor_reading_processed import SensorReadingProcessed
 from app.models.rule import Rule
 from app.models.rule_condition import RuleCondition
 from app.models.rule_action import RuleAction
+from app.models.active_rule_state import ActiveRuleState
+from app.models.rule_execution_log import RuleExecutionLog
 
 # EVENT MODELS
 

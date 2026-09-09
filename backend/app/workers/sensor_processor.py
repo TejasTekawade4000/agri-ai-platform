@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from app.db.database import SessionLocal
 
@@ -17,7 +17,7 @@ def process_sensor_data():
 
     try:
 
-        ten_minutes_ago = datetime.utcnow() - timedelta(minutes=10)
+        ten_minutes_ago = datetime.now(timezone.utc) - timedelta(minutes=10)
 
         readings = db.query(SensorReadingProcessed).filter(
             SensorReadingProcessed.recorded_at >= ten_minutes_ago
@@ -44,9 +44,16 @@ def process_sensor_data():
 
                 continue
 
+            source_type = (
+                "irrigation_controller"
+                if device_id == 2
+                else "weather_station"
+            )
+
             full_context = {
                 **context,
-                **sensor_values
+                **sensor_values,
+                "source_type": source_type,
             }
 
             print("\n===================================")

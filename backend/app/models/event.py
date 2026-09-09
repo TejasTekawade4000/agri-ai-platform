@@ -7,7 +7,7 @@ from sqlalchemy import (
 )
 
 from datetime import datetime
-
+from sqlalchemy import String
 from app.db.database import Base
 
 
@@ -28,3 +28,8 @@ class Event(Base):
     message = Column(String)
 
     created_at = Column(DateTime, default=datetime.utcnow)
+
+    status = Column(
+        String,
+        default="active"
+    )
